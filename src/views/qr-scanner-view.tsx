@@ -1,4 +1,5 @@
 import { config } from '@/config';
+import { kmClient } from '@/services/km-client';
 import { playerActions } from '@/state/actions/player-actions';
 import { globalStore } from '@/state/stores/global-store';
 import { playerStore } from '@/state/stores/player-store';
@@ -22,7 +23,7 @@ export const QRScannerView: React.FC = () => {
 	const html5QrCodeRef = React.useRef<Html5Qrcode | null>(null);
 	const scannerElementId = 'qr-scanner-region';
 
-	const { tasks } = useSnapshot(globalStore.proxy);
+	const { tasks, playerProgress } = useSnapshot(globalStore.proxy);
 	const { lastScannedCode } = useSnapshot(playerStore.proxy);
 
 	const startScanner = React.useCallback(async () => {
@@ -140,16 +141,28 @@ export const QRScannerView: React.FC = () => {
 	}, []);
 
 	const handleScan = async (decodedText: string) => {
+		console.log('[Scanner] Scanned QR code:', decodedText);
+
 		// Prevent multiple scans of the same code
 		if (decodedText === lastScannedCode) {
+			console.log('[Scanner] Duplicate scan, ignoring');
 			return;
 		}
 
 		// Find matching task by QR code
 		const task = Object.values(tasks).find((t) => t.qrCode === decodedText);
+		console.log('[Scanner] Task found:', task);
+		console.log('[Scanner] Task details:', {
+			id: task?.id,
+			hasAnswers: !!task?.answers,
+			isArray: Array.isArray(task?.answers),
+			answersLength: task?.answers?.length,
+			answers: task?.answers
+		});
 
 		if (!task) {
 			// Invalid QR code (not part of the game)
+			console.log('[Scanner] Invalid QR code');
 			setScanFeedback({
 				type: 'error',
 				title: config.scanErrorTitle,
@@ -161,34 +174,23 @@ export const QRScannerView: React.FC = () => {
 			return;
 		}
 
-		// Attempt to scan the task
-		const result = await playerActions.scanTask(decodedText);
-
-		if (result === 'duplicate') {
+		// Check if already scanned
+		const progress = playerProgress[kmClient.id];
+		if (progress?.scannedTasks?.includes(decodedText)) {
+			console.log('[Scanner] Already scanned');
 			setScanFeedback({
 				type: 'duplicate',
 				title: config.scanDuplicateTitle,
 				message: config.scanDuplicateMd
 			});
-		} else if (result === 'success') {
-			setScanFeedback({
-				type: 'success',
-				title: config.scanSuccessTitle,
-				message: `**${task.name}**\n\n${task.description}\n\n+${task.points} ${config.leaderboardPoints}`
-			});
-
-			// Stop scanner briefly to show feedback
-			await stopScanner();
+			setTimeout(() => setScanFeedback(null), 3000);
+			return;
 		}
 
-		// Clear feedback after 4 seconds
-		setTimeout(() => {
-			setScanFeedback(null);
-			// Restart scanner if it was successful
-			if (result === 'success' && !isScanning) {
-				startScanner();
-			}
-		}, 4000);
+		// Stop scanner and navigate to quiz view
+		console.log('[Scanner] Navigating to quiz with task ID:', task.id);
+		await stopScanner();
+		await playerActions.setCurrentTaskAndView(task.id, 'quiz');
 	};
 
 	return (

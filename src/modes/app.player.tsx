@@ -11,6 +11,7 @@ import { ConnectionsView } from '@/views/connections-view';
 import { CreateProfileView } from '@/views/create-profile-view';
 import { GameLobbyView } from '@/views/game-lobby-view';
 import { QRScannerView } from '@/views/qr-scanner-view';
+import { QuizView } from '@/views/quiz-view';
 import { SharedStateView } from '@/views/shared-state-view';
 import { TaskListView } from '@/views/task-list-view';
 import { KmModalProvider } from '@kokimoki/shared';
@@ -72,6 +73,7 @@ const App: React.FC = () => {
 
 			<PlayerLayout.Main>
 				{currentView === 'scanner' && <QRScannerView />}
+				{currentView === 'quiz' && <QuizView />}
 				{currentView === 'task-list' && <TaskListView />}
 				{currentView === 'shared-state' && <SharedStateView />}
 			</PlayerLayout.Main>

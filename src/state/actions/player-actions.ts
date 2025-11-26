@@ -9,6 +9,16 @@ export const playerActions = {
 		});
 	},
 
+	async setCurrentTaskAndView(
+		taskId: string,
+		view: PlayerState['currentView']
+	) {
+		await kmClient.transact([playerStore], ([playerState]) => {
+			playerState.currentTaskId = taskId;
+			playerState.currentView = view;
+		});
+	},
+
 	async setPlayerName(name: string) {
 		await kmClient.transact(
 			[playerStore, globalStore],

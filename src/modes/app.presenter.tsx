@@ -5,7 +5,7 @@ import { generateLink } from '@/kit/generate-link';
 import { HostPresenterLayout } from '@/layouts/host-presenter';
 import { kmClient } from '@/services/km-client';
 import { globalStore } from '@/state/stores/global-store';
-import { KmPodiumTable, KmQrCode } from '@kokimoki/shared';
+import { KmQrCode } from '@kokimoki/shared';
 import * as React from 'react';
 import { useSnapshot } from 'valtio';
 
@@ -46,10 +46,18 @@ const App: React.FC = () => {
 
 	// Debug logging
 	React.useEffect(() => {
+		console.log('[Presenter] Started:', started);
+		console.log('[Presenter] Players:', players);
+		console.log('[Presenter] Player Progress:', playerProgress);
+		console.log('[Presenter] Leaderboard Data:', leaderboardData);
 		if (started && topThree.length > 0) {
 			console.log('[Presenter] Top three players:', topThree);
+			console.log(
+				'[Presenter] Top three details:',
+				JSON.stringify(topThree, null, 2)
+			);
 		}
-	}, [started, topThree]);
+	}, [started, topThree, players, playerProgress, leaderboardData]);
 
 	return (
 		<HostPresenterLayout.Root>
@@ -76,85 +84,68 @@ const App: React.FC = () => {
 					</div>
 				)}
 
-				{started && (
-					<div className="rounded-lg border border-gray-200 bg-white shadow-md">
-						<div className="p-6">
-							<h2 className="mb-6 text-center text-3xl font-bold">
-								{config.leaderboardTitle}
-							</h2>
+				<div className="rounded-lg border border-gray-200 bg-white shadow-md">
+					<div className="p-6">
+						<h2 className="mb-6 text-center text-3xl font-bold">
+							{config.leaderboardTitle}
+						</h2>
 
-							{leaderboardData.length === 0 ? (
-								<div className="py-8 text-center text-gray-500">
-									{config.leaderboardNoPlayers}
-								</div>
-							) : (
-								<>
-									{/* Top 3 Podium */}
-									{topThree.length > 0 && (
-										<div className="mb-8">
-											<KmPodiumTable
-												entries={topThree
-													.filter(
-														(player) =>
-															player.name &&
-															typeof player.score === 'number' &&
-															!isNaN(player.score)
-													)
-													.map((player) => ({
-														name: player.name,
-														score: player.score
-													}))}
-											/>
-										</div>
-									)}
-
-									{/* Full Rankings Table */}
-									<div className="overflow-x-auto">
-										<table className="w-full">
-											<thead>
-												<tr className="border-b-2 border-gray-200">
-													<th className="px-4 py-3 text-left font-semibold">
-														Rank
-													</th>
-													<th className="px-4 py-3 text-left font-semibold">
-														Player
-													</th>
-													<th className="px-4 py-3 text-center font-semibold">
-														Tasks
-													</th>
-													<th className="px-4 py-3 text-right font-semibold">
-														Points
-													</th>
+						{!started ? (
+							<div className="py-8 text-center text-gray-500">
+								Waiting for game to start...
+							</div>
+						) : leaderboardData.length === 0 ? (
+							<div className="py-8 text-center text-gray-500">
+								{config.leaderboardNoPlayers}
+							</div>
+						) : (
+							<>
+								{/* Full Rankings Table */}
+								<div className="overflow-x-auto">
+									<table className="w-full">
+										<thead>
+											<tr className="border-b-2 border-gray-200">
+												<th className="px-4 py-3 text-left font-semibold">
+													Rank
+												</th>
+												<th className="px-4 py-3 text-left font-semibold">
+													Player
+												</th>
+												<th className="px-4 py-3 text-center font-semibold">
+													Tasks
+												</th>
+												<th className="px-4 py-3 text-right font-semibold">
+													Points
+												</th>
+											</tr>
+										</thead>
+										<tbody>
+											{leaderboardData.map((player, index) => (
+												<tr
+													key={index}
+													className="border-b border-gray-100 hover:bg-gray-50"
+												>
+													<td className="px-4 py-3 font-bold text-gray-600">
+														#{index + 1}
+													</td>
+													<td className="px-4 py-3 font-medium">
+														{player.name}
+													</td>
+													<td className="px-4 py-3 text-center text-gray-600">
+														{player.tasksCompleted}
+													</td>
+													<td className="px-4 py-3 text-right font-bold text-blue-600">
+														{player.score}
+													</td>
 												</tr>
-											</thead>
-											<tbody>
-												{leaderboardData.map((player, index) => (
-													<tr
-														key={index}
-														className="border-b border-gray-100 hover:bg-gray-50"
-													>
-														<td className="px-4 py-3 font-bold text-gray-600">
-															#{index + 1}
-														</td>
-														<td className="px-4 py-3 font-medium">
-															{player.name}
-														</td>
-														<td className="px-4 py-3 text-center text-gray-600">
-															{player.tasksCompleted}
-														</td>
-														<td className="px-4 py-3 text-right font-bold text-blue-600">
-															{player.score}
-														</td>
-													</tr>
-												))}
-											</tbody>
-										</table>
-									</div>
-								</>
-							)}
-						</div>
+											))}
+										</tbody>
+									</table>
+								</div>
+							</>
+						)}
 					</div>
-				)}
+				</div>
 			</HostPresenterLayout.Main>
 		</HostPresenterLayout.Root>
 	);

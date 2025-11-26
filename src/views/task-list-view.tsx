@@ -120,7 +120,7 @@ export const TaskListView: React.FC = () => {
 										</h3>
 										{isCompleted ? (
 											<p className="mb-2 text-sm text-green-700">
-												{task.description}
+												{task.question}
 											</p>
 										) : (
 											<p className="mb-2 text-sm text-gray-500">

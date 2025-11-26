@@ -7,16 +7,19 @@ export interface PlayerState {
 		| 'shared-state'
 		| 'connections'
 		| 'scanner'
-		| 'task-list';
+		| 'task-list'
+		| 'quiz';
 	scannerError: string;
 	lastScannedCode: string;
+	currentTaskId: string;
 }
 
 const initialState: PlayerState = {
 	name: '',
 	currentView: 'lobby',
 	scannerError: '',
-	lastScannedCode: ''
+	lastScannedCode: '',
+	currentTaskId: ''
 };
 
 export const playerStore = kmClient.localStore<PlayerState>(
