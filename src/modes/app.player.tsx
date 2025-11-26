@@ -10,7 +10,9 @@ import { playerStore } from '@/state/stores/player-store';
 import { ConnectionsView } from '@/views/connections-view';
 import { CreateProfileView } from '@/views/create-profile-view';
 import { GameLobbyView } from '@/views/game-lobby-view';
+import { QRScannerView } from '@/views/qr-scanner-view';
 import { SharedStateView } from '@/views/shared-state-view';
+import { TaskListView } from '@/views/task-list-view';
 import { KmModalProvider } from '@kokimoki/shared';
 import * as React from 'react';
 import { useSnapshot } from 'valtio';
@@ -24,9 +26,9 @@ const App: React.FC = () => {
 	useDocumentTitle(title);
 
 	React.useEffect(() => {
-		// While game start, force view to 'shared-state', otherwise to 'lobby'
+		// While game start, force view to 'scanner', otherwise to 'lobby'
 		if (started) {
-			playerActions.setCurrentView('shared-state');
+			playerActions.setCurrentView('scanner');
 		} else {
 			playerActions.setCurrentView('lobby');
 		}
@@ -69,8 +71,9 @@ const App: React.FC = () => {
 			<PlayerLayout.Header />
 
 			<PlayerLayout.Main>
+				{currentView === 'scanner' && <QRScannerView />}
+				{currentView === 'task-list' && <TaskListView />}
 				{currentView === 'shared-state' && <SharedStateView />}
-				{/* Add new views here */}
 			</PlayerLayout.Main>
 
 			<PlayerLayout.Footer>

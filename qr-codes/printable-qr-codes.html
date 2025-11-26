@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>QR Scanner Game - Printable QR Codes</title>
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			font-family: 'Arial', sans-serif;
+			padding: 20px;
+			background: white;
+		}
+
+		.header {
+			text-align: center;
+			margin-bottom: 30px;
+			page-break-after: avoid;
+		}
+
+		.header h1 {
+			font-size: 28px;
+			margin-bottom: 10px;
+		}
+
+		.header p {
+			color: #666;
+			font-size: 14px;
+		}
+
+		.grid {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 30px;
+			max-width: 1000px;
+			margin: 0 auto;
+		}
+
+		.qr-card {
+			border: 2px solid #333;
+			padding: 20px;
+			text-align: center;
+			background: white;
+			page-break-inside: avoid;
+			border-radius: 8px;
+		}
+
+		.qr-card img {
+			width: 100%;
+			max-width: 300px;
+			height: auto;
+			margin: 10px auto;
+			display: block;
+		}
+
+		.qr-card h2 {
+			font-size: 20px;
+			margin-bottom: 8px;
+			color: #333;
+		}
+
+		.qr-card .task-id {
+			font-size: 14px;
+			color: #666;
+			margin-bottom: 8px;
+			font-family: monospace;
+		}
+
+		.qr-card .points {
+			display: inline-block;
+			background: #4CAF50;
+			color: white;
+			padding: 6px 12px;
+			border-radius: 20px;
+			font-size: 14px;
+			font-weight: bold;
+			margin-top: 8px;
+		}
+
+		.instructions {
+			max-width: 1000px;
+			margin: 30px auto;
+			padding: 20px;
+			background: #f5f5f5;
+			border-radius: 8px;
+			page-break-before: always;
+		}
+
+		.instructions h2 {
+			margin-bottom: 15px;
+		}
+
+		.instructions ol {
+			margin-left: 20px;
+		}
+
+		.instructions li {
+			margin-bottom: 10px;
+			line-height: 1.6;
+		}
+
+		@media print {
+			body {
+				padding: 0;
+			}
+
+			.header {
+				margin-bottom: 20px;
+			}
+
+			.grid {
+				gap: 20px;
+			}
+
+			.qr-card {
+				border: 2px solid #000;
+			}
+
+			.instructions {
+				page-break-before: always;
+			}
+		}
+	</style>
+</head>
+<body>
+	<div class="header">
+		<h1>Host Starter - QR Codes</h1>
+		<p>Print these QR codes and place them around your location</p>
+	</div>
+
+	<div class="grid">
+		
+		<div class="qr-card">
+			<h2>Welcome Station</h2>
+			<div class="task-id">TASK_001</div>
+			<img src="./TASK_001_Welcome_Station.png" alt="Welcome Station QR Code" />
+			<div class="points">10 points</div>
+		</div>
+		
+		<div class="qr-card">
+			<h2>Red Door Discovery</h2>
+			<div class="task-id">TASK_002</div>
+			<img src="./TASK_002_Red_Door_Discovery.png" alt="Red Door Discovery QR Code" />
+			<div class="points">20 points</div>
+		</div>
+		
+		<div class="qr-card">
+			<h2>Library Archive</h2>
+			<div class="task-id">TASK_003</div>
+			<img src="./TASK_003_Library_Archive.png" alt="Library Archive QR Code" />
+			<div class="points">30 points</div>
+		</div>
+		
+		<div class="qr-card">
+			<h2>Garden Sanctuary</h2>
+			<div class="task-id">TASK_004</div>
+			<img src="./TASK_004_Garden_Sanctuary.png" alt="Garden Sanctuary QR Code" />
+			<div class="points">25 points</div>
+		</div>
+		
+		<div class="qr-card">
+			<h2>Rooftop Vista</h2>
+			<div class="task-id">TASK_005</div>
+			<img src="./TASK_005_Rooftop_Vista.png" alt="Rooftop Vista QR Code" />
+			<div class="points">50 points</div>
+		</div>
+		
+		<div class="qr-card">
+			<h2>Hidden Basement</h2>
+			<div class="task-id">TASK_006</div>
+			<img src="./TASK_006_Hidden_Basement.png" alt="Hidden Basement QR Code" />
+			<div class="points">40 points</div>
+		</div>
+		
+		<div class="qr-card">
+			<h2>Cafeteria Hub</h2>
+			<div class="task-id">TASK_007</div>
+			<img src="./TASK_007_Cafeteria_Hub.png" alt="Cafeteria Hub QR Code" />
+			<div class="points">15 points</div>
+		</div>
+		
+		<div class="qr-card">
+			<h2>Art Gallery</h2>
+			<div class="task-id">TASK_008</div>
+			<img src="./TASK_008_Art_Gallery.png" alt="Art Gallery QR Code" />
+			<div class="points">35 points</div>
+		</div>
+		
+		<div class="qr-card">
+			<h2>Tech Lab</h2>
+			<div class="task-id">TASK_009</div>
+			<img src="./TASK_009_Tech_Lab.png" alt="Tech Lab QR Code" />
+			<div class="points">45 points</div>
+		</div>
+		
+		<div class="qr-card">
+			<h2>Secret Passage</h2>
+			<div class="task-id">TASK_010</div>
+			<img src="./TASK_010_Secret_Passage.png" alt="Secret Passage QR Code" />
+			<div class="points">100 points</div>
+		</div>
+		
+	</div>
+
+	<div class="instructions">
+		<h2>Setup Instructions</h2>
+		<ol>
+			<li><strong>Print this page:</strong> Use your browser's print function (Ctrl/Cmd + P) and save as PDF or print directly.</li>
+			<li><strong>Cut out QR codes:</strong> Each QR code should be at least 2cm x 2cm for reliable mobile scanning.</li>
+			<li><strong>Place around location:</strong> Hide or display QR codes at various locations based on task descriptions:
+				<ul style="margin-top: 10px; margin-left: 20px;">
+					<li><strong>Welcome Station:</strong> You found the starting point! Begin your adventure here.</li><li><strong>Red Door Discovery:</strong> Behind the red door lies mystery. You've uncovered the first clue!</li><li><strong>Library Archive:</strong> Knowledge is power. You've located the ancient library archives.</li><li><strong>Garden Sanctuary:</strong> Nature's peaceful corner. Take a moment to breathe in this hidden garden.</li><li><strong>Rooftop Vista:</strong> Climb high to see far. You've reached the highest viewpoint!</li><li><strong>Hidden Basement:</strong> Descend into darkness. The basement holds forgotten treasures.</li><li><strong>Cafeteria Hub:</strong> Where everyone gathers. Fuel up before your next challenge!</li><li><strong>Art Gallery:</strong> Beauty surrounds you. Appreciate the creativity on display.</li><li><strong>Tech Lab:</strong> Innovation happens here. You've discovered the heart of technology.</li><li><strong>Secret Passage:</strong> Only the most observant find this. You've uncovered the secret passage!</li>
+				</ul>
+			</li>
+			<li><strong>Test scanning:</strong> Use your phone's camera or the game to verify each QR code scans correctly.</li>
+			<li><strong>Start the game:</strong> Players will scan these codes with their mobile devices to earn points!</li>
+		</ol>
+	</div>
+</body>
+</html>
