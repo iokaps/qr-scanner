@@ -33,14 +33,23 @@ const App: React.FC = () => {
 			};
 
 			return {
-				name: player.name,
-				score: progress.totalPoints,
-				tasksCompleted: progress.scannedTasks.length
+				name: player.name || '',
+				score:
+					typeof progress.totalPoints === 'number' ? progress.totalPoints : 0,
+				tasksCompleted: progress.scannedTasks?.length || 0
 			};
 		})
+		.filter((player) => player.name && typeof player.score === 'number') // Remove invalid entries
 		.sort((a, b) => b.score - a.score); // Sort by score descending
 
 	const topThree = leaderboardData.slice(0, 3);
+
+	// Debug logging
+	React.useEffect(() => {
+		if (started && topThree.length > 0) {
+			console.log('[Presenter] Top three players:', topThree);
+		}
+	}, [started, topThree]);
 
 	return (
 		<HostPresenterLayout.Root>
@@ -84,10 +93,17 @@ const App: React.FC = () => {
 									{topThree.length > 0 && (
 										<div className="mb-8">
 											<KmPodiumTable
-												entries={topThree.map((player) => ({
-													name: player.name,
-													score: `${player.score} ${config.leaderboardPoints}`
-												}))}
+												entries={topThree
+													.filter(
+														(player) =>
+															player.name &&
+															typeof player.score === 'number' &&
+															!isNaN(player.score)
+													)
+													.map((player) => ({
+														name: player.name,
+														score: player.score
+													}))}
 											/>
 										</div>
 									)}

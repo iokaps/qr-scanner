@@ -4,7 +4,9 @@ export interface Task {
 	id: string;
 	qrCode: string;
 	name: string;
-	description: string;
+	question: string;
+	answers: string[];
+	correctAnswer: number;
 	points: number;
 }
 

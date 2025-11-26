@@ -25,23 +25,24 @@ export const QRScannerView: React.FC = () => {
 	const { tasks } = useSnapshot(globalStore.proxy);
 	const { lastScannedCode } = useSnapshot(playerStore.proxy);
 
-	// Cleanup scanner on unmount
-	React.useEffect(() => {
-		return () => {
-			if (html5QrCodeRef.current?.isScanning) {
-				html5QrCodeRef.current
-					.stop()
-					.catch((err) => console.error('Error stopping scanner:', err));
-			}
-		};
-	}, []);
+	const startScanner = React.useCallback(async () => {
+		// Prevent multiple simultaneous start attempts
+		if (isScanning || isInitializing) {
+			console.log('[QR Scanner] Already scanning or initializing, skipping...');
+			return;
+		}
 
-	const startScanner = async () => {
+		console.log('[QR Scanner] Starting scanner...');
 		setIsInitializing(true);
 		setCameraError('');
 		setScanFeedback(null);
 
 		try {
+			// Stop any existing scanner first
+			if (html5QrCodeRef.current?.isScanning) {
+				await html5QrCodeRef.current.stop();
+			}
+
 			if (!html5QrCodeRef.current) {
 				html5QrCodeRef.current = new Html5Qrcode(scannerElementId);
 			}
@@ -68,23 +69,39 @@ export const QRScannerView: React.FC = () => {
 				}
 			);
 
+			console.log('[QR Scanner] Camera started successfully');
 			setIsScanning(true);
 			setIsInitializing(false);
 		} catch (err) {
 			setIsInitializing(false);
 			const error = err as Error;
 
-			if (error.message?.includes('Permission denied')) {
-				setCameraError(config.cameraPermissionMd);
-			} else {
-				setCameraError(config.cameraErrorMd);
-			}
-
 			console.error('Error starting scanner:', error);
-		}
-	};
+			console.error('Error details:', {
+				message: error.message,
+				name: error.name,
+				stack: error.stack
+			});
 
-	const stopScanner = async () => {
+			if (
+				error.message?.includes('Permission denied') ||
+				error.message?.includes('NotAllowedError')
+			) {
+				setCameraError(config.cameraPermissionMd);
+			} else if (
+				error.message?.includes('NotFoundError') ||
+				error.message?.includes('not found')
+			) {
+				setCameraError(
+					'No camera found on this device. Please ensure your device has a working camera.'
+				);
+			} else {
+				setCameraError(config.cameraErrorMd + '\n\nError: ' + error.message);
+			}
+		}
+	}, [isScanning, isInitializing]);
+
+	const stopScanner = React.useCallback(async () => {
 		if (html5QrCodeRef.current?.isScanning) {
 			try {
 				await html5QrCodeRef.current.stop();
@@ -93,7 +110,34 @@ export const QRScannerView: React.FC = () => {
 				console.error('Error stopping scanner:', err);
 			}
 		}
-	};
+	}, []);
+
+	// Auto-start scanner on mount (mobile-friendly)
+	React.useEffect(() => {
+		console.log('[QR Scanner] Component mounted, attempting auto-start...');
+		// Automatically start scanner when view loads
+		const timer = setTimeout(() => {
+			console.log('[QR Scanner] Auto-start triggered');
+			startScanner();
+		}, 500); // Small delay to ensure DOM is ready
+
+		return () => {
+			clearTimeout(timer);
+		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []); // Only run on mount
+
+	// Cleanup scanner on unmount
+	React.useEffect(() => {
+		return () => {
+			console.log('[QR Scanner] Component unmounting, cleaning up...');
+			if (html5QrCodeRef.current?.isScanning) {
+				html5QrCodeRef.current
+					.stop()
+					.catch((err) => console.error('Error stopping scanner:', err));
+			}
+		};
+	}, []);
 
 	const handleScan = async (decodedText: string) => {
 		// Prevent multiple scans of the same code
@@ -173,16 +217,21 @@ export const QRScannerView: React.FC = () => {
 
 				{/* Scanner Element */}
 				<div className="relative mb-4">
+					{/* Scanner container - always rendered for html5-qrcode */}
 					<div
 						id={scannerElementId}
 						className={cn(
-							'mx-auto overflow-hidden rounded-lg',
-							isScanning ? 'block' : 'hidden'
+							'mx-auto w-full overflow-hidden rounded-lg',
+							!isScanning && 'hidden'
 						)}
+						style={{
+							maxWidth: '100%',
+							minHeight: isScanning ? '300px' : '0'
+						}}
 					/>
 
 					{/* Initializing State */}
-					{isInitializing && (
+					{isInitializing && !isScanning && (
 						<div className="flex min-h-[300px] items-center justify-center rounded-lg bg-gray-100">
 							<div className="text-center">
 								<Loader2 className="mx-auto mb-2 h-8 w-8 animate-spin text-blue-600" />

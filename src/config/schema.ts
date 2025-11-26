@@ -94,14 +94,16 @@ export const schema = z.object({
 	leaderboardPoints: z.string().default('points'),
 	leaderboardNoPlayers: z.string().default('No players yet'),
 
-	// Task definitions
+	// Task definitions (quiz questions)
 	tasks: z
 		.array(
 			z.object({
 				id: z.string(),
 				qrCode: z.string(),
 				name: z.string(),
-				description: z.string(),
+				question: z.string(),
+				answers: z.array(z.string()).length(4),
+				correctAnswer: z.number().min(0).max(3),
 				points: z.number()
 			})
 		)
@@ -110,79 +112,105 @@ export const schema = z.object({
 				id: 'TASK_001',
 				qrCode: 'QR_WELCOME_001',
 				name: 'Welcome Station',
-				description: 'You found the starting point! Begin your adventure here.',
+				question: 'What is the capital of France?',
+				answers: ['London', 'Paris', 'Berlin', 'Madrid'],
+				correctAnswer: 1,
 				points: 10
 			},
 			{
 				id: 'TASK_002',
 				qrCode: 'QR_REDDOOR_002',
 				name: 'Red Door Discovery',
-				description:
-					"Behind the red door lies mystery. You've uncovered the first clue!",
+				question: 'How many continents are there on Earth?',
+				answers: ['5', '6', '7', '8'],
+				correctAnswer: 2,
 				points: 20
 			},
 			{
 				id: 'TASK_003',
 				qrCode: 'QR_LIBRARY_003',
 				name: 'Library Archive',
-				description:
-					"Knowledge is power. You've located the ancient library archives.",
+				question: 'What is the largest planet in our solar system?',
+				answers: ['Earth', 'Saturn', 'Jupiter', 'Neptune'],
+				correctAnswer: 2,
 				points: 30
 			},
 			{
 				id: 'TASK_004',
 				qrCode: 'QR_GARDEN_004',
 				name: 'Garden Sanctuary',
-				description:
-					"Nature's peaceful corner. Take a moment to breathe in this hidden garden.",
+				question: 'Which ocean is the largest?',
+				answers: [
+					'Atlantic Ocean',
+					'Indian Ocean',
+					'Arctic Ocean',
+					'Pacific Ocean'
+				],
+				correctAnswer: 3,
 				points: 25
 			},
 			{
 				id: 'TASK_005',
 				qrCode: 'QR_ROOFTOP_005',
 				name: 'Rooftop Vista',
-				description:
-					"Climb high to see far. You've reached the highest viewpoint!",
+				question: 'Who painted the Mona Lisa?',
+				answers: [
+					'Vincent van Gogh',
+					'Pablo Picasso',
+					'Leonardo da Vinci',
+					'Michelangelo'
+				],
+				correctAnswer: 2,
 				points: 50
 			},
 			{
 				id: 'TASK_006',
 				qrCode: 'QR_BASEMENT_006',
 				name: 'Hidden Basement',
-				description:
-					'Descend into darkness. The basement holds forgotten treasures.',
+				question: 'What is the smallest country in the world?',
+				answers: ['Monaco', 'Vatican City', 'San Marino', 'Liechtenstein'],
+				correctAnswer: 1,
 				points: 40
 			},
 			{
 				id: 'TASK_007',
 				qrCode: 'QR_CAFE_007',
 				name: 'Cafeteria Hub',
-				description:
-					'Where everyone gathers. Fuel up before your next challenge!',
+				question: 'How many legs does a spider have?',
+				answers: ['6', '8', '10', '12'],
+				correctAnswer: 1,
 				points: 15
 			},
 			{
 				id: 'TASK_008',
 				qrCode: 'QR_ARTGALLERY_008',
 				name: 'Art Gallery',
-				description:
-					'Beauty surrounds you. Appreciate the creativity on display.',
+				question: 'What is the chemical symbol for gold?',
+				answers: ['Go', 'Gd', 'Au', 'Ag'],
+				correctAnswer: 2,
 				points: 35
 			},
 			{
 				id: 'TASK_009',
 				qrCode: 'QR_TECHLAB_009',
 				name: 'Tech Lab',
-				description:
-					"Innovation happens here. You've discovered the heart of technology.",
+				question: 'In which year did World War II end?',
+				answers: ['1943', '1944', '1945', '1946'],
+				correctAnswer: 2,
 				points: 45
 			},
 			{
 				id: 'TASK_010',
 				qrCode: 'QR_SECRET_010',
 				name: 'Secret Passage',
-				description:
-					"Only the most observant find this. You've uncovered the secret passage!",
+				question: 'What is the speed of light in a vacuum?',
+				answers: [
+					'299,792 km/s',
+					'199,792 km/s',
+					'399,792 km/s',
+					'99,792 km/s'
+				],
+				correctAnswer: 0,
 				points: 100
 			}
 		])

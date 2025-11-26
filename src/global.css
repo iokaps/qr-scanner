@@ -5,7 +5,7 @@
 @import 'tailwindcss';
 @import '@kokimoki/shared/styles.css';
 
-@plugin "@tailwindcss/typography";
+@plugin '@tailwindcss/typography';
 
 @theme {
 	--font-family: 'Noto Sans', sans-serif;
@@ -16,4 +16,16 @@ html,
 body {
 	background-color: var(--color-slate-100);
 	font-family: var(--font-family);
+}
+
+/* QR Scanner video styling */
+#qr-scanner-region video {
+	width: 100% !important;
+	height: auto !important;
+	display: block !important;
+	border-radius: 0.5rem;
+}
+
+#qr-scanner-region {
+	position: relative;
 }
